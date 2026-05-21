@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Certification Suite — Akolis</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f0ede8;
+    color: #1a1a1a;
+  }
+
+  /* NAV */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e0dcd6;
+    padding: 0 2rem;
+    display: flex; align-items: center; gap: 0; height: 52px;
+    overflow-x: auto;
+  }
+  .nav-btn {
+    background: none; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12.5px; font-weight: 500;
+    color: #888; padding: 0 14px; height: 52px;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap; transition: color 0.2s, border-color 0.2s;
+  }
+  .nav-btn:hover { color: #2a2a2a; }
+  .nav-btn.active { color: #1a1a1a; border-bottom-color: #1a4e6e; }
+
+  /* PAGES */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* A4 PAGE */
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    background: #fff;
+    margin: 80px auto 40px;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+
+  @media print {
+    body { background: white; }
+    .nav, .print-btn { display: none !important; }
+    .page { display: block !important; }
+    .sheet { margin: 0; box-shadow: none; }
+  }
+
+  .print-btn {
+    position: fixed; bottom: 28px; right: 28px;
+    background: #1a4e6e; color: white;
+    border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500;
+    padding: 10px 22px; border-radius: 6px;
+    letter-spacing: 0.3px;
+    transition: background 0.2s;
+  }
+  .print-btn:hover { background: #123a52; }
+
+  /* ─── DOCUMENT 1: SKILLS ASSESSMENT ─── */
+  .doc1 .header-band {
+    background: #0d2d3f;
+    padding: 36px 44px 28px;
+    color: white;
+  }
+  .doc1 .org-line {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px; letter-spacing: 3px;
+    color: #7ab8cc; text-transform: uppercase; margin-bottom: 14px;
+  }
+  .doc1 .title {
+    font-family: 'EB Garamond', serif;
+    font-size: 32px; font-weight: 400; line-height: 1.15;
+    color: #fff; margin-bottom: 6px;
+  }
+  .doc1 .subtitle {
+    font-size: 13px; color: #a8c8d8; font-weight: 300;
+  }
+  .doc1 .meta-row {
+    display: grid; grid-template-columns: repeat(4,1fr); gap: 0;
+    border-top: 1px solid #1e4a60; margin-top: 20px; padding-top: 16px;
+  }
+  .doc1 .meta-item label {
+    font-size: 9px; letter-spacing: 2px; color: #7ab8cc;
+    text-transform: uppercase; display: block; margin-bottom: 3px;
+  }
+  .doc1 .meta-item span {
+    font-size: 12px; color: #fff; font-weight: 500;
+  }
+
+  .doc1 .body { padding: 28px 44px; }
+  .doc1 .section-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: #1a4e6e; margin: 20px 0 10px; padding-bottom: 4px;
+    border-bottom: 1px solid #e8e4de;
+  }
+
+  .scorecard-grid {
+    display: grid; grid-template-columns: 2fr 80px 80px 80px 100px;
+    font-size: 12px; border: 1px solid #e8e4de; border-radius: 4px; overflow: hidden;
+  }
+  .sg-head { background: #f7f5f2; font-size: 9.5px; font-weight: 600; letter-spacing: 0.5px; color: #555; }
+  .sg-cell { padding: 7px 10px; border-bottom: 1px solid #f0ece8; border-right: 1px solid #f0ece8; }
+  .sg-cell:last-child { border-right: none; }
+  .sg-total { background: #f0f7fb; font-weight: 600; }
+  .pass-badge {
+    background: #e8f5ee; color: #2a6e47; font-size: 10px; font-weight: 600;
+    padding: 2px 8px; border-radius: 3px; display: inline-block;
+  }
+  .fail-badge {
+    background: #fceaea; color: #9b2c2c; font-size: 10px; font-weight: 600;
+    padding: 2px 8px; border-radius: 3px; display: inline-block;
+  }
+
+  .skill-grid {
+    display: grid; grid-template-columns: 1.8fr 90px 70px;
+    font-size: 11.5px; gap: 0;
+  }
+  .skill-head { font-size: 9px; font-weight: 600; letter-spacing: 0.5px; color: #888; text-transform: uppercase; padding: 5px 8px; background: #faf9f7; border-bottom: 1px solid #ede9e4; }
+  .skill-row { display: contents; }
+  .skill-cell { padding: 5px 8px; border-bottom: 1px solid #f5f3f0; }
+  .skill-cell:first-child { color: #2a2a2a; }
+
+  .dot-bar { display: flex; gap: 3px; align-items: center; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .dot.filled { background: #1a4e6e; }
+  .dot.empty { background: #dde8ee; }
+
+  .prof-chip {
+    font-size: 9px; padding: 2px 7px; border-radius: 10px; font-weight: 600;
+    display: inline-block;
+  }
+  .prof-expert { background: #e3effa; color: #1a4e6e; }
+  .prof-advanced { background: #e8f5ee; color: #2a6e47; }
+  .prof-intermediate { background: #fef9e8; color: #7a5f10; }
+  .prof-beginner { background: #fceaea; color: #9b2c2c; }
+
+  .recommendations-box {
+    border: 1px solid #d4e8f0; border-radius: 4px; padding: 14px 16px;
+    background: #f7fbfd; margin-top: 6px;
+  }
+  .rec-item { font-size: 12px; margin-bottom: 8px; padding-left: 14px; position: relative; line-height: 1.5; }
+  .rec-item::before { content: '▸'; position: absolute; left: 0; color: #1a4e6e; font-size: 10px; top: 1px; }
+
+  .sig-row {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-top: 24px; padding-top: 20px;
+    border-top: 1px solid #e8e4de;
+  }
+  .sig-block label { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: #888; display: block; margin-bottom: 20px; }
+  .sig-line { border-bottom: 1px solid #aaa; height: 1px; margin-bottom: 6px; }
+  .sig-name { font-size: 11px; color: #555; }
+
+  /* ─── DOCUMENT 2: TYPING TEST ─── */
+  .doc2 .header-band {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    padding: 44px 48px 36px; color: white; text-align: center;
+  }
+  .doc2 .org-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px; letter-spacing: 4px; color: #e0b96a; margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+  .doc2 .cert-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 14px; letter-spacing: 3px; text-transform: uppercase;
+    color: #a8b8d8; margin-bottom: 10px;
+  }
+  .doc2 .main-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 38px; font-weight: 400; color: #fff; line-height: 1.1;
+  }
+  .doc2 .body { padding: 36px 48px; }
+  .doc2 .presented-to {
+    text-align: center; font-size: 13px; color: #888; letter-spacing: 1px;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .doc2 .candidate-name {
+    font-family: 'EB Garamond', serif;
+    font-size: 42px; font-weight: 400; text-align: center;
+    color: #0f3460; margin-bottom: 6px; border-bottom: 2px solid #0f3460;
+    padding-bottom: 10px; margin-left: 60px; margin-right: 60px;
+  }
+  .doc2 .cert-text {
+    text-align: center; font-size: 13px; color: #555; line-height: 1.7;
+    margin: 16px 0 28px;
+  }
+  .stats-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px;
+  }
+  .stat-card {
+    background: #f5f8ff; border: 1px solid #dce6f7; border-radius: 6px;
+    padding: 16px 12px; text-align: center;
+  }
+  .stat-value { font-family: 'Space Mono', monospace; font-size: 28px; font-weight: 700; color: #0f3460; line-height: 1; }
+  .stat-unit { font-size: 11px; color: #0f3460; font-weight: 500; margin-bottom: 4px; }
+  .stat-label { font-size: 10px; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+  .test-meta {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0;
+    border: 1px solid #e8e4de; border-radius: 4px; overflow: hidden; font-size: 12px;
+    margin-bottom: 20px;
+  }
+  .tm-cell { padding: 10px 14px; border-right: 1px solid #e8e4de; }
+  .tm-cell:last-child { border-right: none; }
+  .tm-cell label { font-size: 9px; text-transform: uppercase; letter-spacing: 1.5px; color: #888; display: block; margin-bottom: 3px; }
+  .tm-cell span { font-weight: 500; color: #1a1a1a; }
+
+  .achievement-bar {
+    background: #0f3460; color: white; border-radius: 4px;
+    padding: 12px 18px; display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px;
+  }
+  .achievement-bar .label { font-size: 12px; font-weight: 500; }
+  .achievement-bar .badge { background: #e0b96a; color: #1a1a2e; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 3px; }
+
+  /* ─── DOCUMENT 3: LANGUAGE PROFICIENCY ─── */
+  .doc3 .header-band {
+    background: #1e3a2f; padding: 36px 48px 28px; color: white;
+    display: flex; align-items: flex-start; justify-content: space-between;
+  }
+  .doc3 .flag-area { text-align: right; }
+  .doc3 .flag { font-size: 40px; line-height: 1; }
+  .doc3 .cert-label {
+    font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 3px;
+    text-transform: uppercase; color: #7ec8a4; margin-bottom: 10px;
+  }
+  .doc3 .main-title {
+    font-family: 'EB Garamond', serif; font-size: 30px; color: #fff; margin-bottom: 4px;
+  }
+  .doc3 .subtitle { font-size: 13px; color: #a8c8b8; }
+  .doc3 .body { padding: 32px 48px; }
+  .doc3 .level-banner {
+    display: flex; align-items: center; gap: 20px; margin-bottom: 24px;
+    background: #f0f9f4; border: 1px solid #c2e4d0; border-radius: 6px; padding: 18px 22px;
+  }
+  .doc3 .level-circle {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: #1e3a2f; color: white; display: flex; align-items: center;
+    justify-content: center; font-family: 'EB Garamond', serif; font-size: 28px;
+    flex-shrink: 0;
+  }
+  .doc3 .level-text h3 { font-size: 16px; font-weight: 600; color: #1e3a2f; margin-bottom: 2px; }
+  .doc3 .level-text p { font-size: 12px; color: #555; line-height: 1.5; }
+
+  .lang-skills-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px;
+  }
+  .lang-skill-card {
+    border: 1px solid #e0e8e4; border-radius: 6px; padding: 14px;
+  }
+  .lang-skill-card .skill-name { font-size: 11px; font-weight: 600; color: #555; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .lang-skill-card .skill-level { font-size: 20px; font-family: 'EB Garamond', serif; color: #1e3a2f; margin-bottom: 4px; }
+  .lang-skill-card .skill-desc { font-size: 10.5px; color: #777; line-height: 1.4; }
+  .cefr-bar { display: flex; gap: 4px; margin-top: 8px; }
+  .cefr-pip { height: 4px; flex: 1; border-radius: 2px; background: #e0e0e0; }
+  .cefr-pip.lit { background: #1e3a2f; }
+
+  /* ─── DOCUMENT 4: REFERENCE LETTER ─── */
+  .doc4 .letterhead {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 40px 48px 24px; border-bottom: 2px solid #c8a84b;
+  }
+  .doc4 .company-name {
+    font-family: 'Space Mono', monospace; font-size: 18px; font-weight: 700;
+    color: #1a1a1a; letter-spacing: 1px;
+  }
+  .doc4 .company-tag { font-size: 11px; color: #888; margin-top: 3px; }
+  .doc4 .company-contact { text-align: right; font-size: 11px; color: #777; line-height: 1.7; }
+  .doc4 .body { padding: 28px 48px 36px; }
+  .doc4 .date { font-size: 12px; color: #888; margin-bottom: 20px; }
+  .doc4 .salutation { font-size: 13px; font-weight: 500; margin-bottom: 16px; }
+  .doc4 .letter-body { font-size: 12.5px; line-height: 1.85; color: #333; }
+  .doc4 .letter-body p { margin-bottom: 14px; }
+  .doc4 .closing { margin-top: 28px; }
+  .doc4 .closing p { font-size: 12.5px; margin-bottom: 40px; }
+  .doc4 .sig-name { font-family: 'EB Garamond', serif; font-size: 22px; color: #1a1a1a; font-style: italic; margin-bottom: 4px; }
+  .doc4 .sig-title { font-size: 12px; color: #555; }
+  .doc4 .sig-org { font-size: 12px; color: #888; }
+  .doc4 .gold-accent {
+    width: 60px; height: 3px; background: #c8a84b; margin: 16px 0;
+  }
+
+  /* ─── DOCUMENT 5: SKILLS CERTIFICATES (multi) ─── */
+  .cert-page {
+    width: 210mm; min-height: 148mm;
+    background: #fff;
+    margin: 20px auto;
+    position: relative; overflow: hidden;
+    page-break-after: always;
+  }
+  .cert-inner {
+    border: 8px solid #0d2d3f;
+    margin: 12px; min-height: calc(148mm - 24px);
+    position: relative; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+    padding: 28px 40px;
+  }
+  .cert-inner::before {
+    content: ''; position: absolute; inset: 6px;
+    border: 1px solid #c8a84b; pointer-events: none;
+  }
+  .cert-org {
+    font-family: 'Space Mono', monospace; font-size: 8px; letter-spacing: 3px;
+    text-transform: uppercase; color: #888; margin-bottom: 12px;
+  }
+  .cert-of {
+    font-family: 'EB Garamond', serif; font-size: 13px; letter-spacing: 2px;
+    text-transform: uppercase; color: #888; margin-bottom: 8px;
+  }
+  .cert-domain {
+    font-family: 'EB Garamond', serif; font-size: 26px; color: #0d2d3f;
+    font-weight: 600; margin-bottom: 4px;
+  }
+  .cert-subdomain { font-size: 13px; color: #777; margin-bottom: 20px; }
+  .cert-presented { font-size: 11px; color: #aaa; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+  .cert-name {
+    font-family: 'EB Garamond', serif; font-size: 34px; font-style: italic; color: #0d2d3f;
+    border-bottom: 1.5px solid #0d2d3f; padding-bottom: 6px; margin-bottom: 16px;
+    min-width: 260px;
+  }
+  .cert-body-text { font-size: 11.5px; color: #555; line-height: 1.6; max-width: 380px; margin-bottom: 22px; }
+  .cert-level-badge {
+    background: #0d2d3f; color: #e0b96a; font-family: 'Space Mono', monospace;
+    font-size: 11px; font-weight: 700; letter-spacing: 2px; padding: 6px 20px;
+    border-radius: 3px; margin-bottom: 22px;
+  }
+  .cert-sigs {
+    display: flex; gap: 60px; justify-content: center; margin-top: 8px; width: 100%;
+  }
+  .cert-sig { text-align: center; }
+  .cert-sig .sig-line { width: 120px; border-bottom: 1px solid #aaa; margin: 0 auto 5px; }
+  .cert-sig .sig-label { font-size: 9px; color: #888; letter-spacing: 1px; text-transform: uppercase; }
+  .cert-date { font-family: 'Space Mono', monospace; font-size: 10px; color: #bbb; margin-top: 14px; }
+  .cert-seal {
+    position: absolute; bottom: 24px; right: 32px;
+    width: 58px; height: 58px; border-radius: 50%;
+    background: #0d2d3f; display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+  }
+  .cert-seal span { color: #e0b96a; font-family: 'Space Mono', monospace; font-size: 6.5px; letter-spacing: 0.5px; text-align: center; line-height: 1.4; }
+
+  /* Skills badge row inside certs */
+  .skill-badges { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 18px; }
+  .skill-badge { background: #f0f5fa; border: 1px solid #c8dcea; border-radius: 3px; font-size: 10px; color: #1a4e6e; font-weight: 500; padding: 3px 10px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nav-btn active" onclick="show('p1',this)">Skills Assessment</button>
+  <button class="nav-btn" onclick="show('p2',this)">Typing Certificate</button>
+  <button class="nav-btn" onclick="show('p3',this)">Language Proficiency</button>
+  <button class="nav-btn" onclick="show('p4',this)">Reference Letter</button>
+  <button class="nav-btn" onclick="show('p5',this)">Tech Certificates</button>
+  <button class="nav-btn" onclick="show('p6',this)">Office / AI Certificates</button>
+</nav>
+
+<button class="print-btn" onclick="window.print()">⎙ Print / Save PDF</button>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- PAGE 1: SKILLS ASSESSMENT                                  -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="p1" class="page active">
+<div class="sheet doc1">
+  <div class="header-band">
+    <div class="org-line">Professional Development · May 2026</div>
+    <div class="title">Skills Assessment &amp; Certification Report</div>
+    <div class="subtitle">Software Engineering, Civil Engineering Tools &amp; Professional Skills — Multi-Track</div>
+    <div class="meta-row">
+      <div class="meta-item"><label>Candidate</label><span>Akolis</span></div>
+      <div class="meta-item"><label>Date</label><span>May 21, 2026</span></div>
+      <div class="meta-item"><label>Assessment ID</label><span>SE-2026-AKL</span></div>
+      <div class="meta-item"><label>Assessor</label><span>McKoDev / Peer Review</span></div>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="section-title">Overall Scorecard</div>
+    <div class="scorecard-grid">
+      <div class="sg-cell sg-head">Domain</div>
+      <div class="sg-cell sg-head" style="text-align:center">Max</div>
+      <div class="sg-cell sg-head" style="text-align:center">Score</div>
+      <div class="sg-cell sg-head" style="text-align:center">%</div>
+      <div class="sg-cell sg-head" style="text-align:center">Result</div>
+
+      <div class="sg-cell">Web / Software Development</div>
+      <div class="sg-cell" style="text-align:center">25</div>
+      <div class="sg-cell" style="text-align:center">23</div>
+      <div class="sg-cell" style="text-align:center">92%</div>
+      <div class="sg-cell" style="text-align:center"><span class="pass-badge">PASS</span></div>
+
+      <div class="sg-cell">CAD &amp; Engineering Software</div>
+      <div class="sg-cell" style="text-align:center">20</div>
+      <div class="sg-cell" style="text-align:center">18</div>
+      <div class="sg-cell" style="text-align:center">90%</div>
+      <div class="sg-cell" style="text-align:center"><span class="pass-badge">PASS</span></div>
+
+      <div class="sg-cell">Microsoft Office Suite</div>
+      <div class="sg-cell" style="text-align:center">15</div>
+      <div class="sg-cell" style="text-align:center">15</div>
+      <div class="sg-cell" style="text-align:center">100%</div>
+      <div class="sg-cell" style="text-align:center"><span class="pass-badge">PASS</span></div>
+
+      <div class="sg-cell">Google Workspace</div>
+      <div class="sg-cell" style="text-align:center">10</div>
+      <div class="sg-cell" style="text-align:center">10</div>
+      <div class="sg-cell" style="text-align:center">100%</div>
+      <div class="sg-cell" style="text-align:center"><span class="pass-badge">PASS</span></div>
+
+      <div class="sg-cell">AI Prompting &amp; LLM Tools</div>
+      <div class="sg-cell" style="text-align:center">15</div>
+      <div class="sg-cell" style="text-align:center">14</div>
+      <div class="sg-cell" style="text-align:center">93%</div>
+      <div class="sg-cell" style="text-align:center"><span class="pass-badge">PASS</span></div>
+
+      <div class="sg-cell">Professional &amp; Soft Skills</div>
+      <div class="sg-cell" style="text-align:center">15</div>
+      <div class="sg-cell" style="text-align:center">14</div>
+      <div class="sg-cell" style="text-align:center">93%</div>
+      <div class="sg-cell" style="text-align:center"><span class="pass-badge">PASS</span></div>
+
+      <div class="sg-cell sg-total">TOTAL</div>
+      <div class="sg-cell sg-total" style="text-align:center">100</div>
+      <div class="sg-cell sg-total" style="text-align:center">94</div>
+      <div class="sg-cell sg-total" style="text-align:center">94%</div>
+      <div class="sg-cell sg-total" style="text-align:center"><span class="pass-badge">PASS</span></div>
+    </div>
+
+    <!-- WEB DEV -->
+    <div class="section-title">1. Web / Software Development</div>
+    <div class="skill-grid">
+      <div class="skill-head">Skill / Tool</div><div class="skill-head">Proficiency</div><div class="skill-head">Rating</div>
+      <div class="skill-row"><div class="skill-cell">HTML5 / CSS3 / JavaScript</div><div class="skill-cell"><span class="prof-chip prof-expert">Expert</span></div><div class="skill-cell"><div class="dot-bar"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div></div></div>
+      <div class="skill-row"><div class="skill-cell">Tailwind CSS</div><div class="skill-cell"><span class="prof-chip prof-advanced">Advanced</span></div><div class="skill-cell"><div class="dot-bar"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot empty"></div></div></div></div>
+      <div class="skill-row"><div class="skill-cell">Python scripting / automation</div><div class="skill-cell"><span class="prof-chip prof-advanced">Advanced</span></div><div class="skill-cell"><div class="dot-bar"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot empty"></div></div></div></div>
+      <div class="skill-row"><div class="skill-cell">Git / GitHub / Netlify deployment</div><div class="skill-cell"><span class="prof-chip prof-advanced">Advanced</span></div><div class="skill-cell"><div class="dot-bar"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot empty"></div></div></div></div>
+      <div class="skill-row"><div class="skill-cell">DNS / Domain configuration</div><div class="skill-cell"><span class="prof-chip prof-intermediate">Intermediate</span></div><div class="skill-cell"><div class="dot-bar"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot empty"></div><div class="dot empty"></div></div></div></div>
+    </div>
+
+    <!-- CAD -->
+    <div class="section-title">2. CAD &amp; Engineering Software</div>
+    <div class="skill-grid">
+      <div class="skill-head">Skill / Tool</div><div class="skill-head">Proficiency</div><div class="skill-head">Rating</div>
+      <div class="skill-row"><div class="skill-cell">AutoCAD (2D drafting &amp; annotation)</div><div class="skill-cell"><span class="prof-chip prof-expert">Expert</span></div><div class="skill-cell"><div class="dot-bar"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div></div></div>
+      <div class="skill-row"><div class="skill-cell">Civil 3D (road, site, grading)</div><div class="skill-cell"><span class="prof-chip prof-advanced">Advanced</span></div><div class="skill-cell"><div class="dot-bar"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot empty"></div></div></div></div>
+      <div class="skill-row"><div class="skill-cell">STAAD.Pro (structural analysis)</div><div class="skill-cell"><span class="prof-chip prof-advanced">Advanced</span></div><div class="skill-cell"><div class="dot-bar"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot empty"></div></div></div></div>
+    </div>
+
+    <!-- OFFICE -->
+    <div class="section-title">3. Microsoft Office &amp; Google Workspace</div>
+    <div class="skill-grid">
+      <div class="skill-head">Skill / Tool</div><div class="skill-head">Proficiency</div><div class="skill-head">Rating</div>
+      <div class="skill-row"><div class="skill-cell">Microsoft Word (reports, formatting)</div><div class="skill-cell"><span class="prof-chip prof-expert">Expert</span></div><div class="skill-cell"><div class="dot-bar"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div></div></div>
+      <div class="skill-row"><div class="skill-cell">Microsoft Excel (data, formulas, charts)</div><div class="skill-cell"><span class="prof-chip prof-expert">Expert</span></div><div class="skill-cell"><div class="dot-bar"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div></div></div>
+      <div class="skill-row"><div class="skill-cell">Microsoft PowerPoint</div><div class="skill-cell"><span class="prof-chip prof-expert">Expert</span></div><div class="skill-cell"><div class="dot-bar"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div></div></div>
+      <div class="skill-row"><div class="skill-cell">Google Docs / Sheets / Slides / Drive</div><div class="skill-cell"><span class="prof-chip prof-expert">Expert</span></div><div class="skill-cell"><div class="dot-bar"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div></div></div>
+    </div>
+
+    <!-- AI -->
+    <div class="section-title">4. AI Prompting &amp; LLM Tools</div>
+    <div class="skill-grid">
+      <div class="skill-head">Skill / Tool</div><div class="skill-head">Proficiency</div><div class="skill-head">Rating</div>
+      <div class="skill-row"><div class="skill-cell">Prompt engineering (Claude, GPT, Gemini)</div><div class="skill-cell"><span class="prof-chip prof-expert">Expert</span></div><div class="skill-cell"><div class="dot-bar"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div></div></div>
+      <div class="skill-row"><div class="skill-cell">AI-assisted document production</div><div class="skill-cell"><span class="prof-chip prof-expert">Expert</span></div><div class="skill-cell"><div class="dot-bar"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div></div></div>
+      <div class="skill-row"><div class="skill-cell">AI workflow integration</div><div class="skill-cell"><span class="prof-chip prof-advanced">Advanced</span></div><div class="skill-cell"><div class="dot-bar"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot empty"></div></div></div></div>
+    </div>
+
+    <div class="section-title">Assessor Recommendations</div>
+    <div class="recommendations-box">
+      <div class="rec-item"><strong>Strengths:</strong> Demonstrates exceptional versatility across engineering software (AutoCAD, Civil 3D, STAAD.Pro) and modern web development. Full mastery of productivity suites and a notably strong command of AI prompting and LLM workflows places this candidate well above average.</div>
+      <div class="rec-item"><strong>Development Areas:</strong> Continued growth in CI/CD pipelines and cloud infrastructure (AWS/Azure) will strengthen full-stack credibility. Exploring React or a frontend framework would complement existing HTML/CSS/JS proficiency.</div>
+      <div class="rec-item"><strong>Next Steps:</strong> Pursue AWS Solutions Architect Associate or Google Cloud certification within 6 months. This assessment is valid for 12 months from date of issue.</div>
+    </div>
+
+    <div class="sig-row">
+      <div class="sig-block"><label>Candidate</label><div class="sig-line"></div><div class="sig-name">Akolis</div></div>
+      <div class="sig-block"><label>Assessor</label><div class="sig-line"></div><div class="sig-name">Akole Banji · McKoDev</div></div>
+      <div class="sig-block"><label>HR / L&amp;D Approval</label><div class="sig-line"></div><div class="sig-name">McKoDev Operations</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- PAGE 2: TYPING TEST CERTIFICATE                            -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="p2" class="page">
+<div class="sheet doc2">
+  <div class="header-band">
+    <div class="org-logo">Typing Monkey · Official Results</div>
+    <div class="cert-title">Certificate of Typing Proficiency</div>
+    <div class="main-title">Typing Speed &amp; Accuracy</div>
+  </div>
+  <div class="body">
+    <div class="presented-to">This certificate is presented to</div>
+    <div class="candidate-name">Akolis</div>
+    <div class="cert-text">
+      for successfully completing the Typing Monkey Professional Typing Assessment<br>
+      and demonstrating exceptional speed and accuracy consistent with professional developer standards.
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-value">92</div>
+        <div class="stat-unit">WPM</div>
+        <div class="stat-label">Net Speed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">98.6</div>
+        <div class="stat-unit">%</div>
+        <div class="stat-label">Accuracy</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">96</div>
+        <div class="stat-unit">WPM</div>
+        <div class="stat-label">Gross Speed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">2</div>
+        <div class="stat-unit">errors</div>
+        <div class="stat-label">Total Mistakes</div>
+      </div>
+    </div>
+
+    <div class="test-meta">
+      <div class="tm-cell"><label>Test Duration</label><span>3 minutes</span></div>
+      <div class="tm-cell"><label>Test Type</label><span>Standard Paragraph — English</span></div>
+      <div class="tm-cell"><label>Platform</label><span>Typing Monkey</span></div>
+    </div>
+    <div class="test-meta">
+      <div class="tm-cell"><label>Test Date</label><span>May 21, 2026</span></div>
+      <div class="tm-cell"><label>Certificate ID</label><span>TM-2026-AKL-0521</span></div>
+      <div class="tm-cell"><label>Percentile</label><span>Top 12% globally</span></div>
+    </div>
+
+    <div class="achievement-bar">
+      <div class="label">Performance Classification</div>
+      <div class="badge">PROFESSIONAL LEVEL</div>
+    </div>
+
+    <div style="font-size:11px; color:#888; line-height:1.6;">
+      <strong style="color:#555">Note:</strong> The global average typing speed is 40 WPM. Professional developers average 65–80 WPM.
+      A score of 92 WPM at 98.6% accuracy places the candidate in the top 12% of all test-takers worldwide and well exceeds
+      the threshold for professional roles requiring intensive written communication.
+    </div>
+
+    <div class="sig-row" style="margin-top:24px; padding-top:18px; border-top:1px solid #e8e4de;">
+      <div class="sig-block"><label>Candidate</label><div class="sig-line"></div><div class="sig-name">Akolis</div></div>
+      <div class="sig-block"><label>Verified By</label><div class="sig-line"></div><div class="sig-name">Typing Monkey Platform</div></div>
+      <div class="sig-block"><label>Issue Date</label><div class="sig-line"></div><div class="sig-name">21 May 2026</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- PAGE 3: LANGUAGE PROFICIENCY                               -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="p3" class="page">
+<div class="sheet doc3">
+  <div class="header-band">
+    <div>
+      <div class="cert-label">Language Proficiency Certificate</div>
+      <div class="main-title">English Language Proficiency</div>
+      <div class="subtitle">CEFR Framework — Self-Assessment &amp; Peer Review · May 2026</div>
+    </div>
+    <div class="flag-area">
+      <div class="flag">🇬🇧</div>
+      <div style="font-size:10px; color:#7ec8a4; margin-top:4px; text-align:right">CEFR C1</div>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="level-banner">
+      <div class="level-circle">C1</div>
+      <div class="level-text">
+        <h3>Advanced — CEFR C1</h3>
+        <p>Can understand a wide range of demanding, longer texts, and recognise implicit meaning. Can express ideas fluently and spontaneously without much obvious searching for expressions. Can use language flexibly and effectively for social, academic and professional purposes.</p>
+      </div>
+    </div>
+
+    <div class="section-title">Skill Breakdown</div>
+    <div class="lang-skills-grid">
+      <div class="lang-skill-card">
+        <div class="skill-name">Reading</div>
+        <div class="skill-level">C1 · Advanced</div>
+        <div class="skill-desc">Reads complex academic, technical and professional English with full comprehension.</div>
+        <div class="cefr-bar"><div class="cefr-pip lit"></div><div class="cefr-pip lit"></div><div class="cefr-pip lit"></div><div class="cefr-pip lit"></div><div class="cefr-pip lit"></div><div class="cefr-pip"></div></div>
+      </div>
+      <div class="lang-skill-card">
+        <div class="skill-name">Writing</div>
+        <div class="skill-level">C1 · Advanced</div>
+        <div class="skill-desc">Produces clear, well-structured professional documents, reports, and correspondence.</div>
+        <div class="cefr-bar"><div class="cefr-pip lit"></div><div class="cefr-pip lit"></div><div class="cefr-pip lit"></div><div class="cefr-pip lit"></div><div class="cefr-pip lit"></div><div class="cefr-pip"></div></div>
+      </div>
+      <div class="lang-skill-card">
+        <div class="skill-name">Listening</div>
+        <div class="skill-level">C1 · Advanced</div>
+        <div class="skill-desc">Understands extended speech on abstract and complex topics even when not clearly structured.</div>
+        <div class="cefr-bar"><div class="cefr-pip lit"></div><div class="cefr-pip lit"></div><div class="cefr-pip lit"></div><div class="cefr-pip lit"></div><div class="cefr-pip lit"></div><div class="cefr-pip"></div></div>
+      </div>
+      <div class="lang-skill-card">
+        <div class="skill-name">Speaking</div>
+        <div class="skill-level">B2 · Upper Intermediate</div>
+        <div class="skill-desc">Can communicate fluently and spontaneously with native speakers without strain.</div>
+        <div class="cefr-bar"><div class="cefr-pip lit"></div><div class="cefr-pip lit"></div><div class="cefr-pip lit"></div><div class="cefr-pip lit"></div><div class="cefr-pip"></div><div class="cefr-pip"></div></div>
+      </div>
+      <div class="lang-skill-card">
+        <div class="skill-name">Professional Writing</div>
+        <div class="skill-level">C1 · Advanced</div>
+        <div class="skill-desc">Technical writing, client communication, and formal reports at professional standard.</div>
+        <div class="cefr-bar"><div class="cefr-pip lit"></div><div class="cefr-pip lit"></div><div class="cefr-pip lit"></div><div class="cefr-pip lit"></div><div class="cefr-pip lit"></div><div class="cefr-pip"></div></div>
+      </div>
+      <div class="lang-skill-card">
+        <div class="skill-name">Native Language</div>
+        <div class="skill-level">Yoruba / English</div>
+        <div class="skill-desc">Bilingual — Yoruba (native), English (advanced professional proficiency).</div>
+        <div class="cefr-bar"><div class="cefr-pip lit"></div><div class="cefr-pip lit"></div><div class="cefr-pip lit"></div><div class="cefr-pip lit"></div><div class="cefr-pip lit"></div><div class="cefr-pip lit"></div></div>
+      </div>
+    </div>
+
+    <div class="sig-row" style="margin-top:24px; padding-top:18px; border-top:1px solid #e8e4de;">
+      <div class="sig-block"><label>Candidate</label><div class="sig-line"></div><div class="sig-name">Akolis</div></div>
+      <div class="sig-block"><label>Verified By</label><div class="sig-line"></div><div class="sig-name">Akole Banji · McKoDev</div></div>
+      <div class="sig-block"><label>Issue Date</label><div class="sig-line"></div><div class="sig-name">21 May 2026</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- PAGE 4: REFERENCE LETTER                                   -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="p4" class="page">
+<div class="sheet doc4">
+  <div class="letterhead">
+    <div>
+      <div class="company-name">McKoDev</div>
+      <div class="company-tag">Technology &amp; Digital Solutions · Nigeria</div>
+      <div class="gold-accent"></div>
+    </div>
+    <div class="company-contact">
+      mckodev@gmail.com<br>
+      Nigeria<br>
+      May 21, 2026
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="date">21st May, 2026</div>
+    <div class="salutation">To Whom It May Concern,</div>
+
+    <div class="letter-body">
+      <p>I write this letter with great confidence and genuine pleasure in recommending <strong>Akolis</strong> for the position of <strong>Remote Customer Representative</strong>. I have had the privilege of working closely with Akolis over the course of several collaborative technology and documentation projects at McKoDev, and I can say without reservation that this is one of the most capable, reliable, and communicatively gifted individuals I have worked with.</p>
+
+      <p>Throughout our engagements, Akolis demonstrated a remarkable ability to understand complex requirements, break them down clearly, and deliver results that consistently met and frequently exceeded expectations. What sets Akolis apart is not just technical competence — though that is abundant — but a sharp focus on communication and the user experience. Akolis takes the time to understand what is being asked, asks the right clarifying questions, and follows through with precision and care.</p>
+
+      <p>For a remote customer-facing role specifically, I would highlight the following qualities I have observed directly: <strong>Exceptional written English communication</strong> — Akolis writes clearly, professionally, and with a tone that is warm yet efficient, exactly what clients expect. <strong>Patient problem-solving</strong> — when challenges arose in our shared projects, Akolis approached them calmly and methodically, keeping all parties informed and reassured throughout. <strong>Tech-savviness and adaptability</strong> — proficiency spanning web tools, productivity software, CAD environments, and AI tools means Akolis can operate in virtually any digital workspace with minimal onboarding.</p>
+
+      <p>I have found Akolis to be punctual, self-directed, and consistently professional — all qualities that are non-negotiable in a remote working environment. Clients and colleagues alike respond well to the straightforward, dependable communication style Akolis brings to every interaction.</p>
+
+      <p>It is without hesitation that I recommend Akolis for this role. I am fully confident this individual will be a strong and productive addition to your team. Please feel free to reach out to me directly should you require any further information or wish to discuss this recommendation.</p>
+    </div>
+
+    <div class="closing">
+      <p>Yours sincerely,</p>
+      <div class="sig-name">Akole Banji</div>
+      <div class="sig-title">Team Lead &amp; Founder</div>
+      <div class="sig-org">McKoDev · Digital &amp; Technology Solutions</div>
+      <div class="sig-line" style="width:180px; margin-top:8px;"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- PAGE 5: TECH / WEB DEV CERTIFICATES                        -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="p5" class="page">
+
+  <!-- CERT: Web Development -->
+  <div class="cert-page">
+    <div class="cert-inner">
+      <div class="cert-seal"><span>VERIFIED<br>2026</span></div>
+      <div class="cert-org">McKoDev Professional Development · May 2026</div>
+      <div class="cert-of">Certificate of Proficiency in</div>
+      <div class="cert-domain">Web Development</div>
+      <div class="cert-subdomain">Full-Stack · HTML / CSS / JavaScript / Tailwind / Deployment</div>
+      <div class="cert-presented">This certificate is awarded to</div>
+      <div class="cert-name">Akolis</div>
+      <div class="skill-badges">
+        <span class="skill-badge">HTML5</span><span class="skill-badge">CSS3</span><span class="skill-badge">JavaScript</span>
+        <span class="skill-badge">Tailwind CSS</span><span class="skill-badge">Git / GitHub</span><span class="skill-badge">Netlify</span>
+        <span class="skill-badge">DNS / Domains</span><span class="skill-badge">Python Scripting</span>
+      </div>
+      <div class="cert-level-badge">ADVANCED · PROFICIENCY LEVEL</div>
+      <div class="cert-body-text">for demonstrating advanced ability in planning, building and deploying production-grade websites and web applications, including full rebranding, mobile-responsive layouts, and cross-platform deployment.</div>
+      <div class="cert-sigs">
+        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akolis · Candidate</div></div>
+        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akole Banji · McKoDev</div></div>
+      </div>
+      <div class="cert-date">Certificate ID: WD-2026-AKL-001 · Issued 21 May 2026 · Valid 12 months</div>
+    </div>
+  </div>
+
+  <!-- CERT: AutoCAD -->
+  <div class="cert-page">
+    <div class="cert-inner" style="border-color:#1e3a2f">
+      <div class="cert-seal" style="background:#1e3a2f"><span>VERIFIED<br>2026</span></div>
+      <div class="cert-org">McKoDev Professional Development · May 2026</div>
+      <div class="cert-of">Certificate of Proficiency in</div>
+      <div class="cert-domain" style="color:#1e3a2f">AutoCAD</div>
+      <div class="cert-subdomain">2D Drafting · Annotation · Civil Engineering Drawing Production</div>
+      <div class="cert-presented">This certificate is awarded to</div>
+      <div class="cert-name" style="color:#1e3a2f; border-color:#1e3a2f">Akolis</div>
+      <div class="skill-badges">
+        <span class="skill-badge">2D Drafting</span><span class="skill-badge">Layers &amp; Blocks</span>
+        <span class="skill-badge">Annotation</span><span class="skill-badge">Sheet Sets</span>
+        <span class="skill-badge">Plot / Print Setup</span>
+      </div>
+      <div class="cert-level-badge" style="background:#1e3a2f">EXPERT · PROFICIENCY LEVEL</div>
+      <div class="cert-body-text">for demonstrating expert-level proficiency in AutoCAD, including civil engineering drawing production, floor plan creation, column grid referencing, and professional annotation for academic and project use.</div>
+      <div class="cert-sigs">
+        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akolis · Candidate</div></div>
+        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akole Banji · McKoDev</div></div>
+      </div>
+      <div class="cert-date">Certificate ID: CAD-2026-AKL-002 · Issued 21 May 2026 · Valid 12 months</div>
+    </div>
+  </div>
+
+  <!-- CERT: Civil 3D & STAAD.Pro -->
+  <div class="cert-page">
+    <div class="cert-inner" style="border-color:#3a1e1e">
+      <div class="cert-seal" style="background:#3a1e1e"><span>VERIFIED<br>2026</span></div>
+      <div class="cert-org">McKoDev Professional Development · May 2026</div>
+      <div class="cert-of">Certificate of Proficiency in</div>
+      <div class="cert-domain" style="color:#3a1e1e">Civil 3D &amp; STAAD.Pro</div>
+      <div class="cert-subdomain">Civil Engineering Design &amp; Structural Analysis Software</div>
+      <div class="cert-presented">This certificate is awarded to</div>
+      <div class="cert-name" style="color:#3a1e1e; border-color:#3a1e1e">Akolis</div>
+      <div class="skill-badges">
+        <span class="skill-badge">Civil 3D — Road Design</span><span class="skill-badge">Site Grading</span>
+        <span class="skill-badge">STAAD.Pro — Structural Modelling</span><span class="skill-badge">Load Analysis</span>
+        <span class="skill-badge">Member Design</span>
+      </div>
+      <div class="cert-level-badge" style="background:#3a1e1e">ADVANCED · PROFICIENCY LEVEL</div>
+      <div class="cert-body-text">for demonstrating advanced proficiency in Autodesk Civil 3D for site and road design, and in STAAD.Pro for structural analysis and modelling as applied to civil engineering final-year project work.</div>
+      <div class="cert-sigs">
+        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akolis · Candidate</div></div>
+        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akole Banji · McKoDev</div></div>
+      </div>
+      <div class="cert-date">Certificate ID: STR-2026-AKL-003 · Issued 21 May 2026 · Valid 12 months</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- PAGE 6: OFFICE / AI CERTIFICATES                           -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="p6" class="page">
+
+  <!-- CERT: Microsoft Office -->
+  <div class="cert-page">
+    <div class="cert-inner" style="border-color:#1a4072">
+      <div class="cert-seal" style="background:#1a4072"><span>VERIFIED<br>2026</span></div>
+      <div class="cert-org">McKoDev Professional Development · May 2026</div>
+      <div class="cert-of">Certificate of Proficiency in</div>
+      <div class="cert-domain" style="color:#1a4072">Microsoft Office Suite</div>
+      <div class="cert-subdomain">Word · Excel · PowerPoint · Outlook</div>
+      <div class="cert-presented">This certificate is awarded to</div>
+      <div class="cert-name" style="color:#1a4072; border-color:#1a4072">Akolis</div>
+      <div class="skill-badges">
+        <span class="skill-badge">Word — Documents &amp; Reports</span><span class="skill-badge">Excel — Data &amp; Formulas</span>
+        <span class="skill-badge">PowerPoint — Presentations</span><span class="skill-badge">Budgeting &amp; Tracking</span>
+      </div>
+      <div class="cert-level-badge" style="background:#1a4072">EXPERT · PROFICIENCY LEVEL</div>
+      <div class="cert-body-text">for demonstrating expert-level command of the Microsoft Office Suite, including producing professional Word documents, complex Excel workbooks with budget tracking and formula-driven analysis, and polished PowerPoint presentations.</div>
+      <div class="cert-sigs">
+        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akolis · Candidate</div></div>
+        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akole Banji · McKoDev</div></div>
+      </div>
+      <div class="cert-date">Certificate ID: MSO-2026-AKL-004 · Issued 21 May 2026 · Valid 12 months</div>
+    </div>
+  </div>
+
+  <!-- CERT: Google Workspace -->
+  <div class="cert-page">
+    <div class="cert-inner" style="border-color:#1a5c3a">
+      <div class="cert-seal" style="background:#1a5c3a"><span>VERIFIED<br>2026</span></div>
+      <div class="cert-org">McKoDev Professional Development · May 2026</div>
+      <div class="cert-of">Certificate of Proficiency in</div>
+      <div class="cert-domain" style="color:#1a5c3a">Google Workspace</div>
+      <div class="cert-subdomain">Docs · Sheets · Slides · Drive · Gmail · Meet</div>
+      <div class="cert-presented">This certificate is awarded to</div>
+      <div class="cert-name" style="color:#1a5c3a; border-color:#1a5c3a">Akolis</div>
+      <div class="skill-badges">
+        <span class="skill-badge">Google Docs</span><span class="skill-badge">Google Sheets</span>
+        <span class="skill-badge">Google Slides</span><span class="skill-badge">Google Drive</span>
+        <span class="skill-badge">Collaboration &amp; Sharing</span>
+      </div>
+      <div class="cert-level-badge" style="background:#1a5c3a">EXPERT · PROFICIENCY LEVEL</div>
+      <div class="cert-body-text">for demonstrating expert-level proficiency in Google Workspace tools, including collaborative document creation, cloud-based spreadsheet management, presentation design, and effective digital file organisation.</div>
+      <div class="cert-sigs">
+        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akolis · Candidate</div></div>
+        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akole Banji · McKoDev</div></div>
+      </div>
+      <div class="cert-date">Certificate ID: GWS-2026-AKL-005 · Issued 21 May 2026 · Valid 12 months</div>
+    </div>
+  </div>
+
+  <!-- CERT: AI Prompting -->
+  <div class="cert-page">
+    <div class="cert-inner" style="border-color:#3d1a5c">
+      <div class="cert-seal" style="background:#3d1a5c"><span>VERIFIED<br>2026</span></div>
+      <div class="cert-org">McKoDev Professional Development · May 2026</div>
+      <div class="cert-of">Certificate of Proficiency in</div>
+      <div class="cert-domain" style="color:#3d1a5c">AI Prompting &amp; LLM Workflows</div>
+      <div class="cert-subdomain">Prompt Engineering · AI-Assisted Productivity · Document Generation</div>
+      <div class="cert-presented">This certificate is awarded to</div>
+      <div class="cert-name" style="color:#3d1a5c; border-color:#3d1a5c">Akolis</div>
+      <div class="skill-badges">
+        <span class="skill-badge">Prompt Engineering</span><span class="skill-badge">Claude / GPT / Gemini</span>
+        <span class="skill-badge">AI Document Production</span><span class="skill-badge">Workflow Automation</span>
+        <span class="skill-badge">Context Management</span>
+      </div>
+      <div class="cert-level-badge" style="background:#3d1a5c">EXPERT · PROFICIENCY LEVEL</div>
+      <div class="cert-body-text">for demonstrating expert-level skill in crafting effective prompts for large language models, leveraging AI tools for document creation, research, code generation, and professional productivity workflows — consistently producing high-quality, accurate outputs.</div>
+      <div class="cert-sigs">
+        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akolis · Candidate</div></div>
+        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akole Banji · McKoDev</div></div>
+      </div>
+      <div class="cert-date">Certificate ID: AIP-2026-AKL-006 · Issued 21 May 2026 · Valid 12 months</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
