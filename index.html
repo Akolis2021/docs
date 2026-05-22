@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Professional Certification Suite — Akolis</title>
+<title>Professional Certification Suite — Akole Peter Ayodeji</title>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -44,7 +44,7 @@
     width: 210mm;
     min-height: 297mm;
     background: #fff;
-    margin: 80px auto 40px;
+    margin: 80px auto 80px;
     position: relative;
     overflow: hidden;
     page-break-after: always;
@@ -52,7 +52,7 @@
 
   @media print {
     body { background: white; }
-    .nav, .print-btn { display: none !important; }
+    .nav, .print-bar { display: none !important; }
     .page { display: block !important; }
     .sheet { margin: 0; box-shadow: none; }
   }
@@ -62,12 +62,27 @@
     background: #1a4e6e; color: white;
     border: none; cursor: pointer;
     font-family: 'DM Sans', sans-serif;
-    font-size: 13px; font-weight: 500;
-    padding: 10px 22px; border-radius: 6px;
+    font-size: 14px; font-weight: 600;
+    padding: 14px 28px; border-radius: 8px;
     letter-spacing: 0.3px;
-    transition: background 0.2s;
+    box-shadow: 0 4px 16px rgba(26,78,110,0.4);
+    transition: background 0.2s, transform 0.1s;
+    z-index: 9999;
   }
-  .print-btn:hover { background: #123a52; }
+  .print-btn:hover { background: #123a52; transform: translateY(-1px); }
+  .print-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: #0d2d3f; color: white;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 24px; z-index: 9998;
+    font-size: 12.5px;
+  }
+  .print-bar span { opacity: 0.7; }
+  .print-bar button {
+    background: #e0b96a; color: #0d2d3f; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-weight: 700;
+    font-size: 13px; padding: 8px 22px; border-radius: 5px;
+  }
 
   /* ─── DOCUMENT 1: SKILLS ASSESSMENT ─── */
   .doc1 .header-band {
@@ -368,7 +383,10 @@
   <button class="nav-btn" onclick="show('p6',this)">Office / AI Certificates</button>
 </nav>
 
-<button class="print-btn" onclick="window.print()">⎙ Print / Save PDF</button>
+<div class="print-bar">
+  <span>📄 Akole Peter Ayodeji — Professional Certification Suite · May 2026</span>
+  <button onclick="window.print()">⎙ Print / Save as PDF</button>
+</div>
 
 <!-- ═══════════════════════════════════════════════════════════ -->
 <!-- PAGE 1: SKILLS ASSESSMENT                                  -->
@@ -380,10 +398,10 @@
     <div class="title">Skills Assessment &amp; Certification Report</div>
     <div class="subtitle">Software Engineering, Civil Engineering Tools &amp; Professional Skills — Multi-Track</div>
     <div class="meta-row">
-      <div class="meta-item"><label>Candidate</label><span>Akolis</span></div>
+      <div class="meta-item"><label>Candidate</label><span>Akole Peter Ayodeji</span></div>
       <div class="meta-item"><label>Date</label><span>May 21, 2026</span></div>
       <div class="meta-item"><label>Assessment ID</label><span>SE-2026-AKL</span></div>
-      <div class="meta-item"><label>Assessor</label><span>McKoDev / Peer Review</span></div>
+      <div class="meta-item"><label>Assessor</label><span>Mckodev Tech Lab / Peer Review</span></div>
     </div>
   </div>
 
@@ -486,9 +504,9 @@
     </div>
 
     <div class="sig-row">
-      <div class="sig-block"><label>Candidate</label><div class="sig-line"></div><div class="sig-name">Akolis</div></div>
-      <div class="sig-block"><label>Assessor</label><div class="sig-line"></div><div class="sig-name">Akole Banji · McKoDev</div></div>
-      <div class="sig-block"><label>HR / L&amp;D Approval</label><div class="sig-line"></div><div class="sig-name">McKoDev Operations</div></div>
+      <div class="sig-block"><label>Candidate</label><div class="sig-line"></div><div class="sig-name">Akole Peter Ayodeji</div></div>
+      <div class="sig-block"><label>Assessor</label><div class="sig-line"></div><div class="sig-name">Akole Banji · Mckodev Tech Lab</div></div>
+      <div class="sig-block"><label>HR / L&amp;D Approval</label><div class="sig-line"></div><div class="sig-name">Mckodev Tech Lab Operations</div></div>
     </div>
   </div>
 </div>
@@ -506,7 +524,7 @@
   </div>
   <div class="body">
     <div class="presented-to">This certificate is presented to</div>
-    <div class="candidate-name">Akolis</div>
+    <div class="candidate-name">Akole Peter Ayodeji</div>
     <div class="cert-text">
       for successfully completing the Typing Monkey Professional Typing Assessment<br>
       and demonstrating exceptional speed and accuracy consistent with professional developer standards.
@@ -558,7 +576,7 @@
     </div>
 
     <div class="sig-row" style="margin-top:24px; padding-top:18px; border-top:1px solid #e8e4de;">
-      <div class="sig-block"><label>Candidate</label><div class="sig-line"></div><div class="sig-name">Akolis</div></div>
+      <div class="sig-block"><label>Candidate</label><div class="sig-line"></div><div class="sig-name">Akole Peter Ayodeji</div></div>
       <div class="sig-block"><label>Verified By</label><div class="sig-line"></div><div class="sig-name">Typing Monkey Platform</div></div>
       <div class="sig-block"><label>Issue Date</label><div class="sig-line"></div><div class="sig-name">21 May 2026</div></div>
     </div>
@@ -633,8 +651,8 @@
     </div>
 
     <div class="sig-row" style="margin-top:24px; padding-top:18px; border-top:1px solid #e8e4de;">
-      <div class="sig-block"><label>Candidate</label><div class="sig-line"></div><div class="sig-name">Akolis</div></div>
-      <div class="sig-block"><label>Verified By</label><div class="sig-line"></div><div class="sig-name">Akole Banji · McKoDev</div></div>
+      <div class="sig-block"><label>Candidate</label><div class="sig-line"></div><div class="sig-name">Akole Peter Ayodeji</div></div>
+      <div class="sig-block"><label>Verified By</label><div class="sig-line"></div><div class="sig-name">Akole Banji · Mckodev Tech Lab</div></div>
       <div class="sig-block"><label>Issue Date</label><div class="sig-line"></div><div class="sig-name">21 May 2026</div></div>
     </div>
   </div>
@@ -648,7 +666,7 @@
 <div class="sheet doc4">
   <div class="letterhead">
     <div>
-      <div class="company-name">McKoDev</div>
+      <div class="company-name">Mckodev Tech Lab</div>
       <div class="company-tag">Technology &amp; Digital Solutions · Nigeria</div>
       <div class="gold-accent"></div>
     </div>
@@ -664,22 +682,22 @@
     <div class="salutation">To Whom It May Concern,</div>
 
     <div class="letter-body">
-      <p>I write this letter with great confidence and genuine pleasure in recommending <strong>Akolis</strong> for the position of <strong>Remote Customer Representative</strong>. I have had the privilege of working closely with Akolis over the course of several collaborative technology and documentation projects at McKoDev, and I can say without reservation that this is one of the most capable, reliable, and communicatively gifted individuals I have worked with.</p>
+      <p>I write this letter with great confidence and genuine pleasure in recommending <strong>Akole Peter Ayodeji</strong> for the position of <strong>Remote Customer Representative</strong>. I have had the privilege of working closely with Akole Peter Ayodeji over the course of several collaborative technology and documentation projects at Mckodev Tech Lab, and I can say without reservation that this is one of the most capable, reliable, and communicatively gifted individuals I have worked with.</p>
 
-      <p>Throughout our engagements, Akolis demonstrated a remarkable ability to understand complex requirements, break them down clearly, and deliver results that consistently met and frequently exceeded expectations. What sets Akolis apart is not just technical competence — though that is abundant — but a sharp focus on communication and the user experience. Akolis takes the time to understand what is being asked, asks the right clarifying questions, and follows through with precision and care.</p>
+      <p>Throughout our engagements, Akole Peter Ayodeji demonstrated a remarkable ability to understand complex requirements, break them down clearly, and deliver results that consistently met and frequently exceeded expectations. What sets Akole Peter Ayodeji apart is not just technical competence — though that is abundant — but a sharp focus on communication and the user experience. Akole Peter Ayodeji takes the time to understand what is being asked, asks the right clarifying questions, and follows through with precision and care.</p>
 
-      <p>For a remote customer-facing role specifically, I would highlight the following qualities I have observed directly: <strong>Exceptional written English communication</strong> — Akolis writes clearly, professionally, and with a tone that is warm yet efficient, exactly what clients expect. <strong>Patient problem-solving</strong> — when challenges arose in our shared projects, Akolis approached them calmly and methodically, keeping all parties informed and reassured throughout. <strong>Tech-savviness and adaptability</strong> — proficiency spanning web tools, productivity software, CAD environments, and AI tools means Akolis can operate in virtually any digital workspace with minimal onboarding.</p>
+      <p>For a remote customer-facing role specifically, I would highlight the following qualities I have observed directly: <strong>Exceptional written English communication</strong> — Akole Peter Ayodeji writes clearly, professionally, and with a tone that is warm yet efficient, exactly what clients expect. <strong>Patient problem-solving</strong> — when challenges arose in our shared projects, Akole Peter Ayodeji approached them calmly and methodically, keeping all parties informed and reassured throughout. <strong>Tech-savviness and adaptability</strong> — proficiency spanning web tools, productivity software, CAD environments, and AI tools means Akole Peter Ayodeji can operate in virtually any digital workspace with minimal onboarding.</p>
 
-      <p>I have found Akolis to be punctual, self-directed, and consistently professional — all qualities that are non-negotiable in a remote working environment. Clients and colleagues alike respond well to the straightforward, dependable communication style Akolis brings to every interaction.</p>
+      <p>I have found Akole Peter Ayodeji to be punctual, self-directed, and consistently professional — all qualities that are non-negotiable in a remote working environment. Clients and colleagues alike respond well to the straightforward, dependable communication style Akole Peter Ayodeji brings to every interaction.</p>
 
-      <p>It is without hesitation that I recommend Akolis for this role. I am fully confident this individual will be a strong and productive addition to your team. Please feel free to reach out to me directly should you require any further information or wish to discuss this recommendation.</p>
+      <p>It is without hesitation that I recommend Akole Peter Ayodeji for this role. I am fully confident this individual will be a strong and productive addition to your team. Please feel free to reach out to me directly should you require any further information or wish to discuss this recommendation.</p>
     </div>
 
     <div class="closing">
       <p>Yours sincerely,</p>
       <div class="sig-name">Akole Banji</div>
       <div class="sig-title">Team Lead &amp; Founder</div>
-      <div class="sig-org">McKoDev · Digital &amp; Technology Solutions</div>
+      <div class="sig-org">Mckodev Tech Lab</div>
       <div class="sig-line" style="width:180px; margin-top:8px;"></div>
     </div>
   </div>
@@ -695,12 +713,12 @@
   <div class="cert-page">
     <div class="cert-inner">
       <div class="cert-seal"><span>VERIFIED<br>2026</span></div>
-      <div class="cert-org">McKoDev Professional Development · May 2026</div>
+      <div class="cert-org">Mckodev Tech Lab Professional Development · May 2026</div>
       <div class="cert-of">Certificate of Proficiency in</div>
       <div class="cert-domain">Web Development</div>
       <div class="cert-subdomain">Full-Stack · HTML / CSS / JavaScript / Tailwind / Deployment</div>
       <div class="cert-presented">This certificate is awarded to</div>
-      <div class="cert-name">Akolis</div>
+      <div class="cert-name">Akole Peter Ayodeji</div>
       <div class="skill-badges">
         <span class="skill-badge">HTML5</span><span class="skill-badge">CSS3</span><span class="skill-badge">JavaScript</span>
         <span class="skill-badge">Tailwind CSS</span><span class="skill-badge">Git / GitHub</span><span class="skill-badge">Netlify</span>
@@ -709,8 +727,8 @@
       <div class="cert-level-badge">ADVANCED · PROFICIENCY LEVEL</div>
       <div class="cert-body-text">for demonstrating advanced ability in planning, building and deploying production-grade websites and web applications, including full rebranding, mobile-responsive layouts, and cross-platform deployment.</div>
       <div class="cert-sigs">
-        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akolis · Candidate</div></div>
-        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akole Banji · McKoDev</div></div>
+        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akole Peter Ayodeji · Candidate</div></div>
+        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akole Banji · Mckodev Tech Lab</div></div>
       </div>
       <div class="cert-date">Certificate ID: WD-2026-AKL-001 · Issued 21 May 2026 · Valid 12 months</div>
     </div>
@@ -720,12 +738,12 @@
   <div class="cert-page">
     <div class="cert-inner" style="border-color:#1e3a2f">
       <div class="cert-seal" style="background:#1e3a2f"><span>VERIFIED<br>2026</span></div>
-      <div class="cert-org">McKoDev Professional Development · May 2026</div>
+      <div class="cert-org">Mckodev Tech Lab Professional Development · May 2026</div>
       <div class="cert-of">Certificate of Proficiency in</div>
       <div class="cert-domain" style="color:#1e3a2f">AutoCAD</div>
       <div class="cert-subdomain">2D Drafting · Annotation · Civil Engineering Drawing Production</div>
       <div class="cert-presented">This certificate is awarded to</div>
-      <div class="cert-name" style="color:#1e3a2f; border-color:#1e3a2f">Akolis</div>
+      <div class="cert-name" style="color:#1e3a2f; border-color:#1e3a2f">Akole Peter Ayodeji</div>
       <div class="skill-badges">
         <span class="skill-badge">2D Drafting</span><span class="skill-badge">Layers &amp; Blocks</span>
         <span class="skill-badge">Annotation</span><span class="skill-badge">Sheet Sets</span>
@@ -734,8 +752,8 @@
       <div class="cert-level-badge" style="background:#1e3a2f">EXPERT · PROFICIENCY LEVEL</div>
       <div class="cert-body-text">for demonstrating expert-level proficiency in AutoCAD, including civil engineering drawing production, floor plan creation, column grid referencing, and professional annotation for academic and project use.</div>
       <div class="cert-sigs">
-        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akolis · Candidate</div></div>
-        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akole Banji · McKoDev</div></div>
+        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akole Peter Ayodeji · Candidate</div></div>
+        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akole Banji · Mckodev Tech Lab</div></div>
       </div>
       <div class="cert-date">Certificate ID: CAD-2026-AKL-002 · Issued 21 May 2026 · Valid 12 months</div>
     </div>
@@ -745,12 +763,12 @@
   <div class="cert-page">
     <div class="cert-inner" style="border-color:#3a1e1e">
       <div class="cert-seal" style="background:#3a1e1e"><span>VERIFIED<br>2026</span></div>
-      <div class="cert-org">McKoDev Professional Development · May 2026</div>
+      <div class="cert-org">Mckodev Tech Lab Professional Development · May 2026</div>
       <div class="cert-of">Certificate of Proficiency in</div>
       <div class="cert-domain" style="color:#3a1e1e">Civil 3D &amp; STAAD.Pro</div>
       <div class="cert-subdomain">Civil Engineering Design &amp; Structural Analysis Software</div>
       <div class="cert-presented">This certificate is awarded to</div>
-      <div class="cert-name" style="color:#3a1e1e; border-color:#3a1e1e">Akolis</div>
+      <div class="cert-name" style="color:#3a1e1e; border-color:#3a1e1e">Akole Peter Ayodeji</div>
       <div class="skill-badges">
         <span class="skill-badge">Civil 3D — Road Design</span><span class="skill-badge">Site Grading</span>
         <span class="skill-badge">STAAD.Pro — Structural Modelling</span><span class="skill-badge">Load Analysis</span>
@@ -759,8 +777,8 @@
       <div class="cert-level-badge" style="background:#3a1e1e">ADVANCED · PROFICIENCY LEVEL</div>
       <div class="cert-body-text">for demonstrating advanced proficiency in Autodesk Civil 3D for site and road design, and in STAAD.Pro for structural analysis and modelling as applied to civil engineering final-year project work.</div>
       <div class="cert-sigs">
-        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akolis · Candidate</div></div>
-        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akole Banji · McKoDev</div></div>
+        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akole Peter Ayodeji · Candidate</div></div>
+        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akole Banji · Mckodev Tech Lab</div></div>
       </div>
       <div class="cert-date">Certificate ID: STR-2026-AKL-003 · Issued 21 May 2026 · Valid 12 months</div>
     </div>
@@ -776,12 +794,12 @@
   <div class="cert-page">
     <div class="cert-inner" style="border-color:#1a4072">
       <div class="cert-seal" style="background:#1a4072"><span>VERIFIED<br>2026</span></div>
-      <div class="cert-org">McKoDev Professional Development · May 2026</div>
+      <div class="cert-org">Mckodev Tech Lab Professional Development · May 2026</div>
       <div class="cert-of">Certificate of Proficiency in</div>
       <div class="cert-domain" style="color:#1a4072">Microsoft Office Suite</div>
       <div class="cert-subdomain">Word · Excel · PowerPoint · Outlook</div>
       <div class="cert-presented">This certificate is awarded to</div>
-      <div class="cert-name" style="color:#1a4072; border-color:#1a4072">Akolis</div>
+      <div class="cert-name" style="color:#1a4072; border-color:#1a4072">Akole Peter Ayodeji</div>
       <div class="skill-badges">
         <span class="skill-badge">Word — Documents &amp; Reports</span><span class="skill-badge">Excel — Data &amp; Formulas</span>
         <span class="skill-badge">PowerPoint — Presentations</span><span class="skill-badge">Budgeting &amp; Tracking</span>
@@ -789,8 +807,8 @@
       <div class="cert-level-badge" style="background:#1a4072">EXPERT · PROFICIENCY LEVEL</div>
       <div class="cert-body-text">for demonstrating expert-level command of the Microsoft Office Suite, including producing professional Word documents, complex Excel workbooks with budget tracking and formula-driven analysis, and polished PowerPoint presentations.</div>
       <div class="cert-sigs">
-        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akolis · Candidate</div></div>
-        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akole Banji · McKoDev</div></div>
+        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akole Peter Ayodeji · Candidate</div></div>
+        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akole Banji · Mckodev Tech Lab</div></div>
       </div>
       <div class="cert-date">Certificate ID: MSO-2026-AKL-004 · Issued 21 May 2026 · Valid 12 months</div>
     </div>
@@ -800,12 +818,12 @@
   <div class="cert-page">
     <div class="cert-inner" style="border-color:#1a5c3a">
       <div class="cert-seal" style="background:#1a5c3a"><span>VERIFIED<br>2026</span></div>
-      <div class="cert-org">McKoDev Professional Development · May 2026</div>
+      <div class="cert-org">Mckodev Tech Lab Professional Development · May 2026</div>
       <div class="cert-of">Certificate of Proficiency in</div>
       <div class="cert-domain" style="color:#1a5c3a">Google Workspace</div>
       <div class="cert-subdomain">Docs · Sheets · Slides · Drive · Gmail · Meet</div>
       <div class="cert-presented">This certificate is awarded to</div>
-      <div class="cert-name" style="color:#1a5c3a; border-color:#1a5c3a">Akolis</div>
+      <div class="cert-name" style="color:#1a5c3a; border-color:#1a5c3a">Akole Peter Ayodeji</div>
       <div class="skill-badges">
         <span class="skill-badge">Google Docs</span><span class="skill-badge">Google Sheets</span>
         <span class="skill-badge">Google Slides</span><span class="skill-badge">Google Drive</span>
@@ -814,8 +832,8 @@
       <div class="cert-level-badge" style="background:#1a5c3a">EXPERT · PROFICIENCY LEVEL</div>
       <div class="cert-body-text">for demonstrating expert-level proficiency in Google Workspace tools, including collaborative document creation, cloud-based spreadsheet management, presentation design, and effective digital file organisation.</div>
       <div class="cert-sigs">
-        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akolis · Candidate</div></div>
-        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akole Banji · McKoDev</div></div>
+        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akole Peter Ayodeji · Candidate</div></div>
+        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akole Banji · Mckodev Tech Lab</div></div>
       </div>
       <div class="cert-date">Certificate ID: GWS-2026-AKL-005 · Issued 21 May 2026 · Valid 12 months</div>
     </div>
@@ -825,12 +843,12 @@
   <div class="cert-page">
     <div class="cert-inner" style="border-color:#3d1a5c">
       <div class="cert-seal" style="background:#3d1a5c"><span>VERIFIED<br>2026</span></div>
-      <div class="cert-org">McKoDev Professional Development · May 2026</div>
+      <div class="cert-org">Mckodev Tech Lab Professional Development · May 2026</div>
       <div class="cert-of">Certificate of Proficiency in</div>
       <div class="cert-domain" style="color:#3d1a5c">AI Prompting &amp; LLM Workflows</div>
       <div class="cert-subdomain">Prompt Engineering · AI-Assisted Productivity · Document Generation</div>
       <div class="cert-presented">This certificate is awarded to</div>
-      <div class="cert-name" style="color:#3d1a5c; border-color:#3d1a5c">Akolis</div>
+      <div class="cert-name" style="color:#3d1a5c; border-color:#3d1a5c">Akole Peter Ayodeji</div>
       <div class="skill-badges">
         <span class="skill-badge">Prompt Engineering</span><span class="skill-badge">Claude / GPT / Gemini</span>
         <span class="skill-badge">AI Document Production</span><span class="skill-badge">Workflow Automation</span>
@@ -839,8 +857,8 @@
       <div class="cert-level-badge" style="background:#3d1a5c">EXPERT · PROFICIENCY LEVEL</div>
       <div class="cert-body-text">for demonstrating expert-level skill in crafting effective prompts for large language models, leveraging AI tools for document creation, research, code generation, and professional productivity workflows — consistently producing high-quality, accurate outputs.</div>
       <div class="cert-sigs">
-        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akolis · Candidate</div></div>
-        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akole Banji · McKoDev</div></div>
+        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akole Peter Ayodeji · Candidate</div></div>
+        <div class="cert-sig"><div class="sig-line"></div><div class="sig-label">Akole Banji · Mckodev Tech Lab</div></div>
       </div>
       <div class="cert-date">Certificate ID: AIP-2026-AKL-006 · Issued 21 May 2026 · Valid 12 months</div>
     </div>
